@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Формулы сложения тангенса</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#f4f6fb;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;padding:20px;background-image:radial-gradient(ellipse at 20% 50%,rgba(99,102,241,.05) 0,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(168,85,247,.04) 0,transparent 60%)}
+.wrap{width:100%;max-width:640px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:28px;padding:44px 40px}
+.card.quiz{padding:36px 32px}
+h1{color:#1e293b;font-size:26px;margin:0 0 10px;font-weight:bold}
+h2{font-size:22px;margin:0 0 6px}
+.sub{color:#64748b;font-size:15px;margin-bottom:32px;line-height:1.6;text-align:center}
+.icon-big{font-size:52px;margin-bottom:16px;display:block;text-align:center}
+.level-row{background:var(--bg);border:1px solid var(--br);border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.level-row .ltitle{color:var(--c);font-weight:bold;font-size:15px}
+.level-row .ldesc{color:#94a3b8;font-size:13px}
+.level-icon{font-size:24px}
+.btn{background:linear-gradient(135deg,#6366f1,#a855f7);border:none;border-radius:16px;padding:16px 48px;color:#1e293b;font-size:17px;font-weight:bold;cursor:pointer;font-family:inherit;letter-spacing:.5px;width:auto}
+.btn-full{width:100%;padding:14px;font-size:15px;border-radius:14px}
+.topbar{margin-bottom:24px}
+.topbar-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.topbar-label{color:#94a3b8;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.topbar-num{color:#94a3b8;font-size:12px}
+.prog-bg{height:3px;background:#e2e8f0;border-radius:3px}
+.prog-fill{height:100%;background:linear-gradient(90deg,#6366f1,#a855f7);border-radius:3px;transition:width .4s ease}
+.badge{display:inline-block;border-radius:20px;padding:4px 14px;font-size:12px;font-weight:bold;letter-spacing:1px;border:1px solid var(--br);background:var(--bg);color:var(--c)}
+.q-meta{display:flex;gap:10px;align-items:center;margin-bottom:20px}
+.q-num{color:#cbd5e1;font-size:12px}
+.question{font-size:19px;color:#1e293b;font-weight:bold;line-height:1.55;margin-bottom:24px;min-height:56px}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.opt{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:13px 16px;color:#334155;font-size:14px;text-align:left;cursor:pointer;display:flex;align-items:flex-start;gap:12px;font-family:inherit;line-height:1.4;transition:background .15s}
+.opt:hover:not(.done){background:#f1f5f9}
+.opt.correct{background:rgba(22,163,74,.08);border-color:#16a34a;color:#16a34a}
+.opt.wrong{background:rgba(220,38,38,.08);border-color:#dc2626;color:#dc2626}
+.opt.dim{color:#cbd5e1}
+.opt-icon{min-width:26px;height:26px;border-radius:50%;background:#e2e8f0;color:#94a3b8;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;flex-shrink:0;margin-top:1px}
+.opt.correct .opt-icon{background:rgba(22,163,74,.12);color:#16a34a}
+.opt.wrong .opt-icon{background:rgba(220,38,38,.12);color:#dc2626}
+.explanation{background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.25);border-radius:14px;padding:13px 16px;color:#475569;font-size:13px;line-height:1.65;margin-bottom:18px}
+.exp-title{color:#6366f1;font-weight:bold}
+.score-box{border-radius:20px;padding:24px;margin-bottom:24px;border:1px solid var(--br);background:var(--bg);text-align:center}
+.score-big{font-size:52px;font-weight:bold;color:#1e293b;line-height:1}
+.score-big span{font-size:24px;color:#cbd5e1}
+.score-pct{color:#64748b;margin-top:8px;font-size:14px}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+.dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px}
+.dot.ok{background:rgba(22,163,74,.1);border:2px solid #16a34a;color:#16a34a}
+.dot.bad{background:rgba(220,38,38,.1);border:2px solid #dc2626;color:#dc2626}
+.total-box{background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(168,85,247,.08));border:1px solid rgba(99,102,241,.25);border-radius:20px;padding:28px;margin-bottom:28px;text-align:center}
+.total-big{font-size:60px;font-weight:bold;color:#1e293b;line-height:1}
+.total-big span{font-size:28px;color:#cbd5e1}
+.total-pct{color:#64748b;margin-top:8px;font-size:15px}
+.breakdown{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.br-row{border-radius:14px;padding:12px 18px;display:flex;align-items:center;gap:14px;border:1px solid var(--br);background:var(--bg)}
+.br-info{flex:1}
+.br-title{color:var(--c);font-weight:bold;font-size:14px}
+.br-bar-bg{height:4px;background:#e2e8f0;border-radius:4px;margin-top:6px}
+.br-bar-fill{height:100%;border-radius:4px;background:var(--c)}
+.br-score{color:#1e293b;font-weight:bold;font-size:15px;min-width:50px;text-align:right}
+.text-center{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+const levels=[
+  {id:1,name:"Базовый",c:"#16a34a",bg:"rgba(22,163,74,0.08)",br:"rgba(22,163,74,0.3)",icon:"🟢",desc:"Знание формул",questions:[
+    {q:"Чему равно tan(α + β)?",opts:["(tan α + tan β) / (1 − tan α · tan β)","(tan α − tan β) / (1 + tan α · tan β)","(tan α + tan β) / (1 + tan α · tan β)","tan α · tan β − 1"],ans:0,exp:"tan(α + β) = (tan α + tan β) / (1 − tan α · tan β) — основная формула сложения тангенсов."},
+    {q:"Чему равно tan(α − β)?",opts:["(tan α + tan β) / (1 − tan α · tan β)","(tan α − tan β) / (1 + tan α · tan β)","(tan α − tan β) / (1 − tan α · tan β)","(tan α + tan β) / (1 + tan α · tan β)"],ans:1,exp:"tan(α − β) = (tan α − tan β) / (1 + tan α · tan β) — формула разности тангенсов."},
+    {q:"Формула tan(2α) — это частный случай формулы сложения при:",opts:["β = 0","β = α","β = 90°","β = −α"],ans:1,exp:"tan(2α) = tan(α + α), то есть β = α. Подставляя: (2tan α)/(1 − tan²α)."},
+    {q:"При каком условии формула tan(α + β) не применима?",opts:["tan α · tan β = 1","tan α + tan β = 0","tan α = tan β","α + β = 0"],ans:0,exp:"Знаменатель (1 − tan α · tan β) = 0, когда tan α · tan β = 1. В этом случае формула не определена."},
+    {q:"Как выглядит формула tan(α + β) в виде дроби?",opts:["sin(α+β) / cos(α+β)","(sin α + sin β) / (cos α + cos β)","(tan α + tan β) / (1 − tan α · tan β)","1 / cot(α + β)"],ans:2,exp:"Непосредственной формулой сложения является вариант C."},
+    {q:"Знаменатель в формуле tan(α + β) равен:",opts:["1 + tan α · tan β","1 − tan α · tan β","cos α · cos β","sin α · sin β − 1"],ans:1,exp:"В знаменателе стоит (1 − tan α · tan β). Это принципиальное отличие от формулы разности."},
+    {q:"Числитель формулы tan(α − β) равен:",opts:["tan α + tan β","tan α − tan β","sin α − sin β","cos α − cos β"],ans:1,exp:"В числителе tan(α − β) стоит (tan α − tan β), а в знаменателе — (1 + tan α · tan β)."},
+    {q:"tan(2α) через формулу двойного угла равно:",opts:["(1 − tan²α) / (2 tan α)","2 tan α / (1 + tan²α)","2 tan α / (1 − tan²α)","tan²α / (1 − tan α)"],ans:2,exp:"Применяя tan(α+α): (tan α + tan α)/(1 − tan α·tan α) = 2tan α/(1 − tan²α)."},
+    {q:"Знаменатель в формуле tan(α − β) равен:",opts:["1 − tan α · tan β","1 + tan α · tan β","cos α · cos β + sin α · sin β","tan α − tan β"],ans:1,exp:"В знаменателе tan(α − β) стоит (1 + tan α · tan β). Это отличает её от формулы суммы."},
+    {q:"Формула tan(α + β) получается из:",opts:["sin(α+β) / cos(α+β), делением числителя и знаменателя на cos α · cos β","Формулы Пифагора","Формулы cot(α + β)","Дифференцирования функции tan x"],ans:0,exp:"Делим sin(α+β) и cos(α+β) на cos α·cos β, затем каждое слагаемое превращается в тангенс."},
+  ]},
+  {id:2,name:"Средний",c:"#ca8a04",bg:"rgba(202,138,4,0.08)",br:"rgba(202,138,4,0.3)",icon:"🟡",desc:"Применение формул",questions:[
+    {q:"Вычислите tan(45° + 45°) по формуле сложения.",opts:["0","1","Не определено (∞)","√2"],ans:2,exp:"tan(45°+45°) = (1+1)/(1−1·1) = 2/0 — знаменатель равен нулю, значит tan(90°) не определён."},
+    {q:"Если tan α = 1 и tan β = 2, найдите tan(α + β).",opts:["−3","3","−1/3","1/3"],ans:0,exp:"(1+2)/(1−1·2) = 3/(1−2) = 3/(−1) = −3."},
+    {q:"Упростите: (tan α + tan β) / (1 − tan α · tan β)",opts:["tan(α − β)","tan(α + β)","cot(α + β)","tan α · tan β"],ans:1,exp:"По определению, это и есть формула tan(α + β)."},
+    {q:"Найдите tan(α + β), если tan α = 3, tan β = 1/3.",opts:["Не определено","10/8","1","−1"],ans:0,exp:"(3 + 1/3)/(1 − 3·1/3) = (10/3)/(1−1) = (10/3)/0 — не определено, так как tan α·tan β = 1."},
+    {q:"tan(α − β) = −1, если tan α = 0 и tan β = ?",opts:["−1","0","1","Не существует"],ans:2,exp:"(0 − tan β)/(1 + 0·tan β) = −tan β = −1, значит tan β = 1."},
+    {q:"Используя tan(2α) = 2tan α/(1−tan²α), найдите tan(2α), если tan α = 2.",opts:["4/5","−4/3","4/3","−3/4"],ans:1,exp:"tan(2α) = 2·2/(1−4) = 4/(−3) = −4/3."},
+    {q:"Вычислите tan(75°). (tan 45° = 1, tan 30° = 1/√3)",opts:["2 − √3","2 + √3","√3 − 1","√3 + 1"],ans:1,exp:"tan(75°) = tan(45°+30°) = (1 + 1/√3)/(1 − 1/√3) = (√3+1)/(√3−1) = 2+√3."},
+    {q:"Доказать: tan(α+β)·(1−tanα·tanβ) = tanα + tanβ. Это верно потому что:",opts:["Это тождество Пифагора","Это умножение обеих частей формулы tan(α+β) на знаменатель","tan α = tan β по условию","Это неверное тождество"],ans:1,exp:"Из формулы tan(α+β)=(tanα+tanβ)/(1−tanα·tanβ) умножаем обе части на знаменатель и получаем тождество."},
+    {q:"tan(α + β) = 7, tan β = 2, найдите tan α.",opts:["5","9","1/3","−5"],ans:2,exp:"(tan α + 2)/(1 − 2·tan α) = 7 → 7−14tan α = tan α+2 → 5 = 15tan α → tan α = 1/3."},
+    {q:"Чему равно tan(π/4 + x) при x = 0?",opts:["0","1","√3","Не определено"],ans:1,exp:"tan(π/4 + 0) = tan(π/4) = 1."},
+  ]},
+  {id:3,name:"Повышенный",c:"#dc2626",bg:"rgba(220,38,38,0.08)",br:"rgba(220,38,38,0.3)",icon:"🔴",desc:"Сложные задачи",questions:[
+    {q:"Если tan α = 1/2 и tan β = 1/3, найдите α + β (в градусах).",opts:["30°","45°","60°","90°"],ans:1,exp:"tan(α+β) = (1/2+1/3)/(1−1/6) = (5/6)/(5/6) = 1, следовательно α+β = 45°."},
+    {q:"Упростите: tan(π/4 + x) · tan(π/4 − x).",opts:["tan²x","1","−1","(1−tan²x)/(1+tan²x)"],ans:1,exp:"tan(π/4+x)=(1+tanx)/(1−tanx), tan(π/4−x)=(1−tanx)/(1+tanx). Их произведение = 1."},
+    {q:"Решите уравнение: tan(x + π/4) = 1.",opts:["x = π/4 + πn","x = πn","x = −π/4 + πn","x = π/2 + πn"],ans:1,exp:"tan(x+π/4)=1=tan(π/4), значит x+π/4 = π/4+πn, откуда x = πn."},
+    {q:"Найдите tan(3α) при tan α = 1/√3 (α = 30°). Результат:",opts:["0","1/√3","Не определено","√3"],ans:2,exp:"tan(3·30°)=tan(90°) не определён. Формула tan(3α)=(3tanα−tan³α)/(1−3tan²α) даёт знаменатель 0 при tanα=1/√3."},
+    {q:"Чему равно: [tan(x+y) − tan y] / [1 + tan(x+y)·tan y]?",opts:["tan(x + 2y)","tan x","tan(x − y)","cot x"],ans:1,exp:"Это формула tan((x+y) − y) = tan x. Применяем формулу разности тангенсов в обратную сторону."},
+    {q:"tan(α+β) · tan(α−β) упрощается при tan α = tan β до:",opts:["0","1","tan²α","Не определено"],ans:3,exp:"При tan α = tan β: tan(α+β) не определено (знаменатель = 1−tan²α при tan β=tan α). Выражение не имеет смысла."},
+  ]},
+];
+
+const state={phase:"intro",lvl:0,q:0,sel:null,scores:[0,0,0],answers:[[],[],[]]};
+
+function css(v){return Object.entries(v).map(([k,val])=>`${k.replace(/([A-Z])/g,'-$1').toLowerCase()}:${val}`).join(';')}
+
+function render(){
+  const app=document.getElementById('app');
+  if(state.phase==='intro') app.innerHTML=renderIntro();
+  else if(state.phase==='quiz') app.innerHTML=renderQuiz();
+  else if(state.phase==='result') app.innerHTML=renderResult();
+  else if(state.phase==='final') app.innerHTML=renderFinal();
+  bindEvents();
+}
+
+function renderIntro(){
+  const rows=levels.map(l=>`
+    <div class="level-row" style="--bg:${l.bg};--br:${l.br};--c:${l.c}">
+      <span class="level-icon">${l.icon}</span>
+      <div>
+        <div class="ltitle">Уровень ${l.id}: ${l.name}</div>
+        <div class="ldesc">${l.questions.length} вопросов · ${l.desc}</div>
+      </div>
+    </div>`).join('');
+  return `<div class="card text-center">
+    <span class="icon-big">📐</span>
+    <h1>Формулы сложения тангенса</h1>
+    <p class="sub">Тригонометрия · Уровневый тест<br>3 уровня · ${levels.reduce((s,l)=>s+l.questions.length,0)} вопросов</p>
+    ${rows}
+    <br>
+    <button class="btn" id="startBtn">Начать тест →</button>
+  </div>`;
+}
+
+function renderQuiz(){
+  const l=levels[state.lvl];
+  const q=l.questions[state.q];
+  const total=levels.reduce((s,x)=>s+x.questions.length,0);
+  const done=levels.slice(0,state.lvl).reduce((s,x)=>s+x.questions.length,0)+state.q;
+  const pct=Math.round((done/total)*100);
+
+  const opts=q.opts.map((o,i)=>{
+    let cls='opt'+(state.sel!==null?' done':'');
+    let icon=String.fromCharCode(65+i);
+    if(state.sel!==null){
+      if(i===q.ans){cls+=' correct';icon='✓';}
+      else if(i===state.sel){cls+=' wrong';icon='✗';}
+      else cls+=' dim';
+    }
+    return `<button class="${cls}" data-idx="${i}">
+      <span class="opt-icon">${icon}</span>${o}
+    </button>`;
+  }).join('');
+
+  const exp=state.sel!==null?`<div class="explanation"><span class="exp-title">💡 Пояснение: </span>${q.exp}</div>`:'';
+  const nextBtn=state.sel!==null?`<button class="btn btn-full" id="nextBtn">${state.q+1<l.questions.length?'Следующий вопрос →':'Завершить уровень →'}</button>`:'';
+
+  return `<div class="card quiz">
+    <div class="topbar">
+      <div class="topbar-row">
+        <span class="topbar-label">Тригонометрия</span>
+        <span class="topbar-num">${done+1} из ${total}</span>
+      </div>
+      <div class="prog-bg"><div class="prog-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="q-meta">
+      <span class="badge" style="--bg:${l.bg};--br:${l.br};--c:${l.c}">${l.icon} УРОВЕНЬ ${l.id}: ${l.name.toUpperCase()}</span>
+      <span class="q-num">Вопрос ${state.q+1}/${l.questions.length}</span>
+    </div>
+    <div class="question">${q.q}</div>
+    <div class="options">${opts}</div>
+    ${exp}
+    ${nextBtn}
+  </div>`;
+}
+
+function renderResult(){
+  const l=levels[state.lvl];
+  const sc=state.scores[state.lvl];
+  const tot=l.questions.length;
+  const dots=state.answers[state.lvl].map(a=>`<div class="dot ${a?'ok':'bad'}">${a?'✓':'✗'}</div>`).join('');
+  const nextLbl=state.lvl+1<levels.length
+    ?`Перейти к уровню ${state.lvl+2}: ${levels[state.lvl+1].name} →`
+    :'Посмотреть итоговый результат →';
+  return `<div class="card text-center">
+    <span class="icon-big">${l.icon}</span>
+    <h2 style="color:${l.c}">Уровень ${l.id}: ${l.name}</h2>
+    <p style="color:#94a3b8;margin-bottom:28px;font-size:14px">завершён</p>
+    <div class="score-box" style="--bg:${l.bg};--br:${l.br}">
+      <div class="score-big">${sc}<span>/${tot}</span></div>
+      <div class="score-pct">${Math.round(sc/tot*100)}% правильных ответов</div>
+    </div>
+    <div class="dots">${dots}</div>
+    <button class="btn" id="nextLvlBtn">${nextLbl}</button>
+  </div>`;
+}
+
+function renderFinal(){
+  const total=levels.reduce((s,l)=>s+l.questions.length,0);
+  const sc=state.scores.reduce((a,b)=>a+b,0);
+  const pct=Math.round(sc/total*100);
+  const grade=pct>=90?{t:"Отлично!",e:"🏆",s:"Превосходное владение материалом"}
+    :pct>=70?{t:"Хорошо!",e:"⭐",s:"Уверенные знания формул"}
+    :pct>=50?{t:"Удовлетворительно",e:"📘",s:"Рекомендуем повторить тему"}
+    :{t:"Нужно повторить",e:"📚",s:"Изучи формулы и попробуй снова"};
+
+  const rows=levels.map((l,i)=>{
+    const s=state.scores[i],t=l.questions.length,p=Math.round(s/t*100);
+    return `<div class="br-row" style="--bg:${l.bg};--br:${l.br};--c:${l.c}">
+      <span style="font-size:20px">${l.icon}</span>
+      <div class="br-info">
+        <div class="br-title">Уровень ${l.id}: ${l.name}</div>
+        <div class="br-bar-bg"><div class="br-bar-fill" style="width:${p}%"></div></div>
+      </div>
+      <div class="br-score">${s}/${t}</div>
+    </div>`;
+  }).join('');
+
+  return `<div class="card text-center">
+    <span class="icon-big">${grade.e}</span>
+    <h2 style="color:#1e293b">${grade.t}</h2>
+    <p style="color:#94a3b8;margin-bottom:32px;font-size:14px">${grade.s}</p>
+    <div class="total-box">
+      <div class="total-big">${sc}<span>/${total}</span></div>
+      <div class="total-pct">Итоговый результат: ${pct}%</div>
+    </div>
+    <div class="breakdown">${rows}</div>
+    <button class="btn" id="restartBtn">Пройти заново ↺</button>
+  </div>`;
+}
+
+function bindEvents(){
+  document.getElementById('startBtn')?.addEventListener('click',()=>{state.phase='quiz';render();});
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.addEventListener('click',()=>{
+      if(state.sel!==null)return;
+      const i=+b.dataset.idx;
+      state.sel=i;
+      const q=levels[state.lvl].questions[state.q];
+      const ok=i===q.ans;
+      if(ok)state.scores[state.lvl]++;
+      state.answers[state.lvl].push(ok);
+      render();
+    });
+  });
+  document.getElementById('nextBtn')?.addEventListener('click',()=>{
+    const l=levels[state.lvl];
+    if(state.q+1<l.questions.length){state.q++;state.sel=null;state.phase='quiz';}
+    else{state.phase='result';}
+    render();
+  });
+  document.getElementById('nextLvlBtn')?.addEventListener('click',()=>{
+    if(state.lvl+1<levels.length){state.lvl++;state.q=0;state.sel=null;state.phase='quiz';}
+    else{state.phase='final';}
+    render();
+  });
+  document.getElementById('restartBtn')?.addEventListener('click',()=>{
+    Object.assign(state,{phase:'intro',lvl:0,q:0,sel:null,scores:[0,0,0],answers:[[],[],[]]});
+    render();
+  });
+}
+
+render();
+</script>
+</body>
+</html>
